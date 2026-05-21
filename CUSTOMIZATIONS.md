@@ -6,7 +6,9 @@ Personal fork of [TauricResearch/TradingAgents](https://github.com/TauricResearc
 
 _Add entries as you go — date, file, what & why._
 
-- _YYYY-MM-DD_ — `path/to/file` — what changed and why
+- _2026-05-21_ — `run_brkb.py` — headless driver for BRK-B analysis. Hard-codes ticker + analysis date; reads LLM config from `.env`. Use when scripting / cron / batch.
+- _2026-05-21_ — `webui.py` — Streamlit browser UI on top of `TradingAgentsGraph`. Picks LLM provider + models per run, auto-discovers loaded models from local OpenAI-compatible endpoints (LM Studio, Ollama), streams agent activity live, renders reports as tabs. Run with `uv run streamlit run webui.py`. Streamlit lives in `.venv` only (`uv pip install streamlit`) — never in `pyproject.toml` so upstream sync stays clean.
+- _2026-05-21_ — `.env` (gitignored) — wired LM Studio in via the project's `ollama` provider lane (LM Studio supports Chat Completions, not Responses API). `OLLAMA_BASE_URL=http://localhost:1234/v1`, deep=`openai/gpt-oss-20b`, quick=`qwen/qwen3.5-9b`.
 
 ## Syncing upstream
 
